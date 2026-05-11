@@ -1,0 +1,42 @@
+package com.wc.aicoder.langgraph4j.node.concurrent;
+
+import com.wc.aicoder.langgraph4j.ai.ImageCollectionPlanService;
+import com.wc.aicoder.langgraph4j.model.ImageCollectionPlan;
+import com.wc.aicoder.langgraph4j.state.WorkflowContext;
+import com.wc.aicoder.utils.SpringContextUtil;
+import lombok.extern.slf4j.Slf4j;
+import org.bsc.langgraph4j.action.AsyncNodeAction;
+import org.bsc.langgraph4j.prebuilt.MessagesState;
+
+import static org.bsc.langgraph4j.action.AsyncNodeAction.node_async;
+
+@Slf4j
+public class ImagePlanNode {
+
+    public static AsyncNodeAction<MessagesState<String>> create(){
+
+        return node_async(state -> {
+
+            WorkflowContext context = WorkflowContext.getContext(state);
+            String originalPrompt = context.getOriginalPrompt();
+
+            try{
+
+                ImageCollectionPlanService planService = SpringContextUtil.getBean(ImageCollectionPlanService.class);
+                ImageCollectionPlan plan = planService.planImageCollection(originalPrompt);
+                log.info("生成图片收集计划，准备启动并发分支");
+
+                context.setImageCollectionPlan(plan);
+                context.setCurrentStep("图片计划");
+            }catch (Exception e){
+
+                log.error("图片收集计划失败：{}",e.getMessage(),e);
+            }
+
+            return WorkflowContext.saveContext(context);
+
+        });
+
+
+    }
+}

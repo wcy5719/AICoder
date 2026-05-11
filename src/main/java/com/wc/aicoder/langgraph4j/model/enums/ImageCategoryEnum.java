@@ -1,0 +1,43 @@
+package com.wc.aicoder.langgraph4j.model.enums;
+
+import cn.hutool.core.util.ObjUtil;
+import lombok.Getter;
+
+import java.util.concurrent.locks.Condition;
+
+@Getter
+public enum ImageCategoryEnum {
+
+    CONTENT("内容图片","CONTENT"),
+    LOGO("LOGO图片","LOGO"),
+    ILLUSTRATION("插画图片","ILLUSTRATION"),
+    ARCHITECTURE("架构图片","ARCHITECTURE");
+
+    private final String text;
+
+    private final String value;
+
+    ImageCategoryEnum(String text, String value) {
+
+        this.text = text;
+
+        this.value = value;
+    }
+
+    public static ImageCategoryEnum getByValue(String value) {
+
+        if(ObjUtil.isEmpty(value)){
+            return null;
+        }
+
+        for(ImageCategoryEnum imageCategoryEnum:ImageCategoryEnum.values()){
+
+            if(imageCategoryEnum.getValue().equals(value)){
+                return imageCategoryEnum;
+            }
+        }
+        return null;
+    }
+
+
+}

@@ -1,0 +1,20 @@
+{
+  "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "args": [
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-gpu",
+    "--disable-software-rasterizer",
+    "--disable-extensions",
+    "--disable-plugins",
+    "--disable-images",
+    "--disable-javascript",
+    "--disable-web-security",
+    "--disable-features=VizDisplayCompositor",
+    "--headless=new"
+  ],
+  "headless": true,
+  "protocolTimeout": 60000,
+  "timeout": 60000
+}

@@ -1,0 +1,134 @@
+spring:
+  application:
+    name: AiCoder
+  main:
+    web-application-type: servlet
+    # 禁用 LangGraphStudio 的自动配置，因为它会拦截我们的 API 请求并使用错误的 AI 方法
+    allow-bean-definition-overriding: true
+  session:
+    store-type: redis
+    timeout: 2592000
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./tmp/h2/aicoder;MODE=MySQL;DB_CLOSE_ON_EXIT=FALSE;INIT=RUNSCRIPT FROM 'classpath:schema.sql'
+    username: wc
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      password:
+      ttl: 2592000
+  profiles:
+    active: local
+  devtools:
+    restart:
+      enabled: false
+
+mybatis-flex:
+  global-config:
+    meta-object-handler:
+      fill-strategy:
+        insert:
+          - createTime
+          - updateTime
+        update:
+          - updateTime
+    db-config:
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.wc.aicoder.model.entity
+  # 自动建表配置
+  table-attribute:
+    auto-initialize:
+      enabled: true
+      strategy: CREATE_IF_NOT_EXISTS
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        max-age: 2592000
+springdoc:
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      package-to-scan: com.wc.aicoder.controller
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: http://127.0.0.1:11434
+      model-name: qwen2.5:14b
+      max-tokens: 8192
+      log-request: true
+      log-responses: true
+      max-retries: 3
+      timeout: 600000
+    streaming-chat-model:
+      base-url: http://127.0.0.1:11434
+      model-name: qwen2.5:14b
+      max-tokens: 8192
+      log-requests: true
+      log-responses: true
+      timeout: 600000
+    reasoning-streaming-chat-model:
+      base-url: http://127.0.0.1:11434
+      model-name: qwen2.5:14b
+      max-tokens: 32768
+      temperature: 0.1
+      log-requests: true
+      log-responses: true
+      timeout: 600000
+    routing-chat-model:
+      base-url: http://127.0.0.1:11434
+      model-name: qwen3:4b
+      max-tokens: 8192
+      log-requests: true
+      log-responses: true
+      timeout: 600000
+    image-model:
+      base-url: http://127.0.0.1:11434
+      model-name: x/z-image-turbo
+      timeout: 600000
+  community:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+pexels:
+  api-key: 54991172-d7309d599b22e732eab0a0b66
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+#配置MinIO需要额外依赖
+s3:
+  client:
+    endpoint: http://127.0.0.1:9000  # 本机访问用这个
+    # 或者用 http://192.168.1.43:9000 （如果你想让局域网其他设备访问）
+    accessKey: minioadmin
+    secretKey: minioadmin
+    region: us-east-1
+    bucket: my-bucket  # 稍后创建
+    pathStyleAccess: true
+
+
